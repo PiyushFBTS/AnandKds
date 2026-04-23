@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #faf6ee;
+  --fg: #1f1a12;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle grid background used on the landing page */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(124, 97, 53, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Brand wordmark — evokes the serif of the Anand logo */
+.brand-wordmark {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+
+/* Soft fade at top and bottom edges of a vertical scroller */
+.mask-fade-y {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+/* Pause the marquee when the user hovers over the scroller */
+.marquee-hoverable:hover .animate-marquee-up {
+  animation-play-state: paused;
+}
+
+/* Scrollbar refinement */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.25);
+}
